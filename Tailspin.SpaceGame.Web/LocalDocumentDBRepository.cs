@@ -75,5 +75,63 @@ namespace TailSpin.SpaceGame.Web
 
             return Task<int>.FromResult(count);
         }
+
+        /// <summary>
+        /// Creates a new item in the store.
+        /// </summary>
+        /// <returns>
+        /// A task that represents the asynchronous operation.
+        /// The task result contains the created item.
+        /// </returns>
+        /// <param name="item">The item to create.</param>
+        public Task<T> CreateItemAsync(T item)
+        {
+            // Generate a new ID if not provided
+            if (string.IsNullOrEmpty(item.Id))
+            {
+                item.Id = Guid.NewGuid().ToString();
+            }
+
+            _items.Add(item);
+            return Task<T>.FromResult(item);
+        }
+
+        /// <summary>
+        /// Updates an existing item in the store.
+        /// </summary>
+        /// <returns>
+        /// A task that represents the asynchronous operation.
+        /// The task result contains the updated item.
+        /// </returns>
+        /// <param name="id">The identifier of the item to update.</param>
+        /// <param name="item">The updated item data.</param>
+        public Task<T> UpdateItemAsync(string id, T item)
+        {
+            var existingItem = _items.SingleOrDefault(i => i.Id == id);
+            if (existingItem != null)
+            {
+                var index = _items.IndexOf(existingItem);
+                item.Id = id; // Ensure ID remains the same
+                _items[index] = item;
+            }
+            return Task<T>.FromResult(item);
+        }
+
+        /// <summary>
+        /// Deletes an item from the store.
+        /// </summary>
+        /// <returns>
+        /// A task that represents the asynchronous operation.
+        /// </returns>
+        /// <param name="id">The identifier of the item to delete.</param>
+        public Task DeleteItemAsync(string id)
+        {
+            var item = _items.SingleOrDefault(i => i.Id == id);
+            if (item != null)
+            {
+                _items.Remove(item);
+            }
+            return Task.CompletedTask;
+        }
     }
 }

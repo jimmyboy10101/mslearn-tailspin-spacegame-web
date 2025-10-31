@@ -46,5 +46,35 @@ namespace TailSpin.SpaceGame.Web
         /// </returns>
         /// <param name="queryPredicate">Predicate that specifies which items to select.</param>
         Task<int> CountItemsAsync(Func<T, bool> queryPredicate);
+
+        /// <summary>
+        /// Creates a new item in the store.
+        /// </summary>
+        /// <returns>
+        /// A task that represents the asynchronous operation.
+        /// The task result contains the created item.
+        /// </returns>
+        /// <param name="item">The item to create.</param>
+        Task<T> CreateItemAsync(T item);
+
+        /// <summary>
+        /// Updates an existing item in the store.
+        /// </summary>
+        /// <returns>
+        /// A task that represents the asynchronous operation.
+        /// The task result contains the updated item.
+        /// </returns>
+        /// <param name="id">The identifier of the item to update.</param>
+        /// <param name="item">The updated item data.</param>
+        Task<T> UpdateItemAsync(string id, T item);
+
+        /// <summary>
+        /// Deletes an item from the store.
+        /// </summary>
+        /// <returns>
+        /// A task that represents the asynchronous operation.
+        /// </returns>
+        /// <param name="id">The identifier of the item to delete.</param>
+        Task DeleteItemAsync(string id);
     }
 }

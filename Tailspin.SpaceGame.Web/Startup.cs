@@ -37,6 +37,7 @@ namespace TailSpin.SpaceGame.Web
             // Add document stores. These are passed to the HomeController constructor.
             services.AddSingleton<IDocumentDBRepository<Score>>(new LocalDocumentDBRepository<Score>(@"SampleData/scores.json"));
             services.AddSingleton<IDocumentDBRepository<Profile>>(new LocalDocumentDBRepository<Profile>(@"SampleData/profiles.json"));
+            services.AddSingleton<IDocumentDBRepository<TodoItem>>(new LocalDocumentDBRepository<TodoItem>(@"SampleData/todos.json"));
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
